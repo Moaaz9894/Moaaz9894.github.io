@@ -30,12 +30,13 @@ button.p{background:var(--a);border-color:var(--a);color:#fff}button.d{color:var
 .bar>div{max-width:820px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#st{flex:1 1 200px;font-size:14px}
 #st.bad,.bad{color:var(--bad)}
 #ph{width:140px;height:140px;border-radius:50%;border:4px solid var(--a);object-fit:cover;display:block}
-#pv{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:9}#pv iframe{flex:1;border:0;width:100%;background:#fff}#pv .r{padding:0 16px 12px}
+[dir=ltr] #lang{float:right!important}#pv{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:9}#pv iframe{flex:1;border:0;width:100%;background:#fff}#pv .r{padding:0 16px 12px}
 ol{padding-inline-start:22px}a{color:var(--a)}code{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
 <div class="w">
+<button id="lang" lang="en" dir="ltr" style="float:left">English</button>
 <h1>لوحة تحكم الموقع</h1>
 <p class="m">عدّل، شوف المعاينة، وبعدين انشر. التعديل بيظهر على الموقع خلال دقيقة أو اتنين.</p>
 
@@ -90,7 +91,7 @@ hero:function(d){return '<h1>Hi, I\'m <span class="g">'+e(d.name)+'</span></h1>\
 social:function(d){var c=d.contact;return '<a class="btn" href="'+u(c.linkedin)+X+' id="li"><svg viewBox="0 0 24 24"><use href="#i-li"/></svg>LinkedIn</a><a class="btn" href="'+u(c.github)+X+' id="gh"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg>GitHub</a>'},
 stats:function(d){return j(d.stats,function(s){return '<div class="card"><b>'+e(s.value)+(s.suffix?'<i>'+e(s.suffix)+'</i>':'')+'</b><span>'+e(s.label)+'</span></div>'})},
 now:function(d){return '<h3>'+e(d.now.title)+'</h3><p>'+e(d.now.text)+'</p>'},
-journey:function(d){return j(d.journey,function(x){return '<div class="card jc" data-k="'+q(x.type)+'"><div class="row"><h3>'+e(x.title)+(x.current?' <b class="now">NOW</b>':'')+'</h3><small>'+e(x.date)+'</small></div><p class="rl">'+e(x.org)+'</p>'+((x.points||[]).length?'<ul hidden>'+j(x.points,function(p){return '<li>'+e(p)+'</li>'})+'</ul><button class="tgl">+ show details</button>':'')+'</div>'},'\n')},
+journey:function(d){return j([['Work experience',function(x){return x.type!=='edu'}],['Education & programs',function(x){return x.type==='edu'}]].map(function(g){return [g[0],(d.journey||[]).filter(g[1])]}).filter(function(g){return g[1].length}),function(g){return '<div class="card"><h3 class="xh">'+e(g[0])+'</h3>'+j(g[1],function(x){return '<div class="xp"><div class="row"><h3>'+e(x.title)+(x.current?' <b class="now">NOW</b>':'')+'</h3><small>'+e(x.date)+'</small></div><p class="rl">'+e(x.org)+'</p>'+((x.points||[]).length?'<ul>'+j(x.points,function(p){return '<li>'+e(p)+'</li>'})+'</ul>':'')+'</div>'},'\n')+'</div>'},'\n')},
 teachsub:function(d){return '<p class="sub">'+e(d.subs.teaching)+'</p>'},
 teaching:function(d){return j(d.teaching,function(x){return '<div class="card"><h3>'+e(x.title)+'</h3><p>'+e(x.text)+'</p></div>'},'\n')},
 skills:function(d){return j(d.skills,function(x){return '<div class="card sk"><h3>'+e(x.title)+'</h3><div class="chips">'+sp(x.tags)+'</div></div>'},'\n')},
@@ -115,31 +116,35 @@ photo:function(html){var m=/id="av"><img src="([^"]*)/.exec(html);return m?m[1]:
 </script>
 <script>
 (function(){
+var EN={"لوحة التحكم": "Site admin","لوحة تحكم الموقع": "Site admin","عدّل، شوف المعاينة، وبعدين انشر. التعديل بيظهر على الموقع خلال دقيقة أو اتنين.": "Edit, preview, then publish. Changes appear on the site within a minute or two.","أول مرة بس: اعمل مفتاح دخول من GitHub": "First time only: create a GitHub access token","افتح": "Open","صفحة إنشاء المفتاح": "the token page","واكتب أي اسم، واختار مدة الصلاحية.": ", enter any name and choose an expiration.","في": "Under","اختار": "choose","وبعدها": "and then","بس.": "only.","ضيف": "add","وخليها": "and set it to","اضغط": "Click","وانسخه هنا.": "and paste the token here.","المفتاح": "Token","افتكرني على الجهاز ده (جهازك الشخصي بس)": "Remember me on this device (personal devices only)","دخول": "Sign in","المفتاح بيتحفظ في متصفحك فقط وبيتبعت لـ GitHub بس. ماتبعتوش لحد.": "The token stays in your browser and is sent only to GitHub. Never share it.","الصورة الشخصية": "Profile photo","اختار صورة جديدة": "Choose a new photo","تكبير": "Zoom","يمين / شمال": "Left / right","فوق / تحت": "Up / down","الرجوع لنسخة قديمة": "Restore an older version","بتفتح النسخة هنا للمراجعة. مفيش حاجة هتتغيّر على الموقع غير لما تدوس «انشر».": "Opens the version here for review. Nothing changes on the site until you click Publish.","اعرض النسخ": "Show versions","خروج ومسح المفتاح": "Sign out and forget token","معاينة": "Preview","انشر": "Publish","رجوع للتعديل": "Back to editing","معاينة، لسه ما اتنشرتش": "Preview, not published yet","العنوان": "Title","المكان": "Organization","التاريخ": "Date","النوع": "Type","شغل / هندسة": "Work / engineering","شغل / تدريس": "Work / teaching","تعليم وبرامج": "Education & programs","شغّال فيها دلوقتي (علامة NOW)": "Current position (NOW badge)","التفاصيل (كل نقطة في سطر)": "Details (one point per line)","الاسم": "Name","المسمى الوظيفي": "Job title","جهة العمل (بتظهر في كارت Save contact)": "Employer (shown in the Save contact card)","اختصار جهة العمل (بيظهر في الـ Terminal)": "Employer short name (shown in the terminal)","المكان (Based in)": "Location (Based in)","النبذة (حط الكلام بين **نجمتين** عشان يبقى عريض)": "Intro (wrap words in **double stars** for bold)","الاسم والوظيفة والنبذة": "Name, job title and intro","متاح للعمل (Open to roles)": "Open to roles","اظهرها على الموقع": "Show on the site","الجملة": "Sentence","الوظايف": "Roles","بعمل إيه دلوقتي (Right now)": "Right now","الوصف": "Description","الخبرة والمسيرة (Experience)": "Experience","المشاريع (Projects)": "Projects","اسم المشروع": "Project name","التقنيات (كل واحدة في سطر)": "Technologies (one per line)","لينك المشروع (اختياري)": "Project link (optional)","المهارات (Skills)": "Skills","المجموعة": "Group","المهارات (كل واحدة في سطر)": "Skills (one per line)","المواد اللي بدرّسها (Teaching)": "Teaching","المادة": "Course","التعليم (Education)": "Education","الدرجة": "Degree","الجامعة": "University","المعدل من 4 (اختياري)": "GPA out of 4 (optional)","ملاحظة": "Note","الشهادات (Certifications)": "Certifications","الشهادة": "Certification","الجهة والتاريخ": "Issuer and date","الأرقام (Stats)": "Stats","الرقم": "Number","بعد الرقم (اختياري)": "After the number (optional)","بيانات التواصل": "Contact details","الإيميل": "Email","الموبايل بكود الدولة": "Phone with country code","الجمل تحت العناوين": "Section subtitles","تحت Teaching": "Under Teaching","تحت Projects": "Under Projects","تحت Contact": "Under Contact","كلام الـ Terminal": "Terminal text","فيه تعديلات لسه ما اتنشرتش": "You have unpublished changes","↑ لفوق": "↑ Up","↓ لتحت": "↓ Down","امسح": "Delete","(جديد)": "(new)","تمسح «": "Delete “","»؟": "”?","+ ضيف جديد": "+ Add new","المفتاح غلط أو انتهت صلاحيته. اعمل واحد جديد.": "The token is wrong or expired. Create a new one.","المفتاح مالوش صلاحية Contents: Read and write على الريبو ده.": "The token lacks Contents: Read and write permission on this repository.","المفتاح مش شايف الريبو. اتأكد إنك اخترت moaaz9894.github.io.": "The token cannot see the repository. Make sure you selected moaaz9894.github.io.","الموقع اتعدّل من مكان تاني. انسخ تعديلك واعمل تحديث للصفحة.": "The site was changed elsewhere. Copy your edits and reload this page.","حصل خطأ من GitHub (": "GitHub returned an error (","مفيش اتصال بالإنترنت أو GitHub مش بيرد.": "No internet connection, or GitHub is not responding.","ملف الموقع مش متوافق مع اللوحة.": "The site file is not compatible with this page.","كله منشور": "Everything is published","حط المفتاح الأول.": "Enter the token first.","فيه تعديلات ما اتنشرتش. تخرج برضه؟": "You have unpublished changes. Sign out anyway?","الاسم والمسمى الوظيفي لازم يتكتبوا.": "Name and job title are required.","اللينك بتاع «": "The link for “","» لازم يبدأ بـ https://": "” must start with https://","بينشر...": "Publishing...","اتنشر ✓ هيظهر على الموقع خلال دقيقة أو اتنين": "Published ✓ It will appear on the site within a minute or two","الصورة دي مش مدعومة. جرّب JPG أو PNG.": "This image is not supported. Try JPG or PNG.","بيحمّل...": "Loading...","تعديلاتك اللي ما اتنشرتش هتروح. تكمّل؟": "Your unpublished changes will be lost. Continue?","النسخة دي أقدم من اللوحة ومش هينفع تتفتح هنا.": "This version is older than the admin page and cannot be opened here.","فتحت النسخة القديمة. راجعها وبعدين انشر.": "Opened the older version. Review it, then publish.","الصورة الحالية": "Current photo","معاينة الموقع": "Site preview"};
+var LK='site-admin-lang',lang=localStorage.getItem(LK)==='en'?'en':'ar';
+function t(s){return lang==='en'?EN[s]||s:s}
 var REPO='/repos/moaaz9894/moaaz9894.github.io',FILE='/contents/index.html',KEY='site-admin-token';
 var $=function(i){return document.getElementById(i)},tok='',html='',sha='',D=null,photo='',dirty=false,busy=false;
 
 /* [key, label, type, extra] */
-var T={journey:[['title','العنوان'],['org','المكان'],['date','التاريخ'],['type','النوع','select',[['eng','هندسة / شغل'],['teach','تدريس'],['edu','تعليم']]],['current','شغّال فيها دلوقتي (علامة NOW)','check'],['points','التفاصيل (كل نقطة في سطر)','lines']],
-S:[['name','الاسم'],['role','المسمى الوظيفي'],['org','جهة العمل (بتظهر في كارت Save contact)'],['orgShort','اختصار جهة العمل (بيظهر في الـ Terminal)'],['location','المكان (Based in)'],['intro','النبذة (حط الكلام بين **نجمتين** عشان يبقى عريض)','area']]};
+function schema(){var F={journey:[['title',t('العنوان')],['org',t('المكان')],['date',t('التاريخ')],['type',t('النوع'),'select',[['eng',t('شغل / هندسة')],['teach',t('شغل / تدريس')],['edu',t('تعليم وبرامج')]]],['current',t('شغّال فيها دلوقتي (علامة NOW)'),'check'],['points',t('التفاصيل (كل نقطة في سطر)'),'lines']],
+S:[['name',t('الاسم')],['role',t('المسمى الوظيفي')],['org',t('جهة العمل (بتظهر في كارت Save contact)')],['orgShort',t('اختصار جهة العمل (بيظهر في الـ Terminal)')],['location',t('المكان (Based in)')],['intro',t('النبذة (حط الكلام بين **نجمتين** عشان يبقى عريض)'),'area']]};
 var FORM=[
-['الاسم والوظيفة والنبذة',null,'obj',T.S],
-['متاح للعمل (Open to roles)','open','obj',[['show','اظهرها على الموقع','check'],['label','الجملة'],['roles','الوظايف']]],
-['بعمل إيه دلوقتي (Right now)','now','obj',[['title','العنوان'],['text','الوصف','area']]],
-['الوظايف والمسيرة (Journey)','journey','list',T.journey],
-['المشاريع (Projects)','projects','list',[['title','اسم المشروع'],['text','الوصف','area'],['tags','التقنيات (كل واحدة في سطر)','lines'],['link','لينك المشروع (اختياري)','url']]],
-['المهارات (Skills)','skills','list',[['title','المجموعة'],['tags','المهارات (كل واحدة في سطر)','lines']]],
-['المواد اللي بدرّسها (Teaching)','teaching','list',[['title','المادة'],['text','الوصف','area']]],
-['التعليم (Education)','education','list',[['degree','الدرجة'],['school','الجامعة'],['gpa','المعدل من 4 (اختياري)'],['text','ملاحظة']]],
-['الشهادات (Certifications)','certs','list',[['name','الشهادة'],['issuer','الجهة والتاريخ']]],
-['الأرقام (Stats)','stats','list',[['value','الرقم'],['suffix','بعد الرقم (اختياري)'],['label','الوصف']]],
-['بيانات التواصل','contact','obj',[['email','الإيميل'],['phone','الموبايل بكود الدولة'],['linkedin','LinkedIn','url'],['github','GitHub','url']]],
-['الجمل تحت العناوين','subs','obj',[['teaching','تحت Teaching'],['projects','تحت Projects'],['contact','تحت Contact']]],
-['كلام الـ Terminal','terminal','obj',[['whoami','whoami','lines'],['skills','skills','lines'],['projects','projects','lines'],['teaching','teaching','lines'],['contact','contact','lines']]]
+[t('الاسم والوظيفة والنبذة'),null,'obj',F.S],
+[t('متاح للعمل (Open to roles)'),'open','obj',[['show',t('اظهرها على الموقع'),'check'],['label',t('الجملة')],['roles',t('الوظايف')]]],
+[t('بعمل إيه دلوقتي (Right now)'),'now','obj',[['title',t('العنوان')],['text',t('الوصف'),'area']]],
+[t('الخبرة والمسيرة (Experience)'),'journey','list',F.journey],
+[t('المشاريع (Projects)'),'projects','list',[['title',t('اسم المشروع')],['text',t('الوصف'),'area'],['tags',t('التقنيات (كل واحدة في سطر)'),'lines'],['link',t('لينك المشروع (اختياري)'),'url']]],
+[t('المهارات (Skills)'),'skills','list',[['title',t('المجموعة')],['tags',t('المهارات (كل واحدة في سطر)'),'lines']]],
+[t('المواد اللي بدرّسها (Teaching)'),'teaching','list',[['title',t('المادة')],['text',t('الوصف'),'area']]],
+[t('التعليم (Education)'),'education','list',[['degree',t('الدرجة')],['school',t('الجامعة')],['gpa',t('المعدل من 4 (اختياري)')],['text',t('ملاحظة')]]],
+[t('الشهادات (Certifications)'),'certs','list',[['name',t('الشهادة')],['issuer',t('الجهة والتاريخ')]]],
+[t('الأرقام (Stats)'),'stats','list',[['value',t('الرقم')],['suffix',t('بعد الرقم (اختياري)')],['label',t('الوصف')]]],
+[t('بيانات التواصل'),'contact','obj',[['email',t('الإيميل')],['phone',t('الموبايل بكود الدولة')],['linkedin','LinkedIn','url'],['github','GitHub','url']]],
+[t('الجمل تحت العناوين'),'subs','obj',[['teaching',t('تحت Teaching')],['projects',t('تحت Projects')],['contact',t('تحت Contact')]]],
+[t('كلام الـ Terminal'),'terminal','obj',[['whoami','whoami','lines'],['skills','skills','lines'],['projects','projects','lines'],['teaching','teaching','lines'],['contact','contact','lines']]]
 ];
+return FORM}
 
-function el(t,p){var x=document.createElement(t);for(var k in p||{})x[k]=p[k];for(var i=2;i<arguments.length;i++)if(arguments[i]!=null)x.append(arguments[i]);return x}
-function say(t,bad){$('st').textContent=t;$('st').className=bad?'bad':''}
-function touch(){dirty=true;$('pub').disabled=busy;say('فيه تعديلات لسه ما اتنشرتش')}
+function el(tag,p){var x=document.createElement(tag);for(var k in p||{})x[k]=p[k];for(var i=2;i<arguments.length;i++)if(arguments[i]!=null)x.append(arguments[i]);return x}
+function say(s,bad){$('st').textContent=s;$('st').className=bad?'bad':''}
+function touch(){dirty=true;$('pub').disabled=busy;say(t('فيه تعديلات لسه ما اتنشرتش'))}
 function field(o,f,cb){var k=f[0],ty=f[2],v=o[k],i;
  if(ty==='check'){i=el('input',{type:'checkbox',checked:!!v});i.onchange=function(){o[k]=i.checked;touch()};return el('label',{},i,' '+f[1])}
  if(ty==='select'){i=el('select');f[3].forEach(function(p){i.append(el('option',{value:p[0],textContent:p[1]}))});i.value=v}
@@ -149,47 +154,52 @@ function field(o,f,cb){var k=f[0],ty=f[2],v=o[k],i;
  i.oninput=function(){o[k]=ty==='lines'?i.value.split('\n').map(function(s){return s.trim()}).filter(Boolean):i.value;touch();if(cb)cb()};
  return el('label',{},f[1],i)}
 function list(box,arr,fs,openAt){box.textContent='';
- arr.forEach(function(o,n){var s=el('summary'),up=el('button',{textContent:'↑ لفوق',disabled:!n}),dn=el('button',{textContent:'↓ لتحت',disabled:n===arr.length-1}),rm=el('button',{textContent:'امسح',className:'d'});
-  function nm(){s.textContent=o[fs[0][0]]?o[fs[0][0]]+(fs[0][0]==='value'?' '+(o.label||''):''):'(جديد)'}nm();
-  function mv(t){arr.splice(t,0,arr.splice(n,1)[0]);touch();list(box,arr,fs,t)}
-  up.onclick=function(){mv(n-1)};dn.onclick=function(){mv(n+1)};rm.onclick=function(){if(confirm('تمسح «'+s.textContent+'»؟')){arr.splice(n,1);touch();list(box,arr,fs)}};
+ arr.forEach(function(o,n){var s=el('summary'),up=el('button',{textContent:t('↑ لفوق'),disabled:!n}),dn=el('button',{textContent:t('↓ لتحت'),disabled:n===arr.length-1}),rm=el('button',{textContent:t('امسح'),className:'d'});
+  function nm(){s.textContent=o[fs[0][0]]?o[fs[0][0]]+(fs[0][0]==='value'?' '+(o.label||''):''):t('(جديد)')}nm();
+  function mv(to){arr.splice(to,0,arr.splice(n,1)[0]);touch();list(box,arr,fs,to)}
+  up.onclick=function(){mv(n-1)};dn.onclick=function(){mv(n+1)};rm.onclick=function(){if(confirm(t('تمسح «')+s.textContent+t('»؟'))){arr.splice(n,1);touch();list(box,arr,fs)}};
   var d=el('div');fs.forEach(function(f){d.append(field(o,f,nm))});d.append(el('div',{className:'r'},up,dn,rm));
   box.append(el('details',{className:'it',open:n===openAt},s,d))});
- var add=el('button',{textContent:'+ ضيف جديد'});add.onclick=function(){var o={};fs.forEach(function(f){o[f[0]]=f[2]==='lines'?[]:f[2]==='check'?false:f[2]==='select'?f[3][0][0]:''});arr.unshift(o);touch();list(box,arr,fs,0)};box.prepend(add)}
-function build(){var F=$('form');F.textContent='';FORM.forEach(function(s,n){var d=el('div');if(s[2]==='list')list(d,D[s[1]]=D[s[1]]||[],s[3]);else{var o=s[1]?D[s[1]]=D[s[1]]||{}:D;s[3].forEach(function(f){d.append(field(o,f))})}F.append(el('details',{className:'s',open:!n},el('summary',{textContent:s[0]}),d))});$('ph').src=photo}
+ var add=el('button',{textContent:t('+ ضيف جديد')});add.onclick=function(){var o={};fs.forEach(function(f){o[f[0]]=f[2]==='lines'?[]:f[2]==='check'?false:f[2]==='select'?f[3][0][0]:''});arr.unshift(o);touch();list(box,arr,fs,0)};box.prepend(add)}
+function build(){var F=$('form');F.textContent='';schema().forEach(function(s,n){var d=el('div');if(s[2]==='list')list(d,D[s[1]]=D[s[1]]||[],s[3]);else{var o=s[1]?D[s[1]]=D[s[1]]||{}:D;s[3].forEach(function(f){d.append(field(o,f))})}F.append(el('details',{className:'s',open:!n},el('summary',{textContent:s[0]}),d))});$('ph').src=photo}
 
 function api(p,o){o=o||{};o.cache='no-store';o.headers={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
- return fetch('https://api.github.com'+REPO+p,o).then(function(r){if(r.ok)return r.json();var x=Error(({401:'المفتاح غلط أو انتهت صلاحيته. اعمل واحد جديد.',403:'المفتاح مالوش صلاحية Contents: Read and write على الريبو ده.',404:'المفتاح مش شايف الريبو. اتأكد إنك اخترت moaaz9894.github.io.',409:'الموقع اتعدّل من مكان تاني. انسخ تعديلك واعمل تحديث للصفحة.'})[r.status]||'حصل خطأ من GitHub ('+r.status+')');x.status=r.status;throw x},function(){throw Error('مفيش اتصال بالإنترنت أو GitHub مش بيرد.')})}
+ return fetch('https://api.github.com'+REPO+p,o).then(function(r){if(r.ok)return r.json();var x=Error(({401:t('المفتاح غلط أو انتهت صلاحيته. اعمل واحد جديد.'),403:t('المفتاح مالوش صلاحية Contents: Read and write على الريبو ده.'),404:t('المفتاح مش شايف الريبو. اتأكد إنك اخترت moaaz9894.github.io.'),409:t('الموقع اتعدّل من مكان تاني. انسخ تعديلك واعمل تحديث للصفحة.')})[r.status]||t('حصل خطأ من GitHub (')+r.status+')');x.status=r.status;throw x},function(){throw Error(t('مفيش اتصال بالإنترنت أو GitHub مش بيرد.'))})}
 function dec(b){return new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),function(c){return c.charCodeAt(0)}))}
 function enc(s){var a=new TextEncoder().encode(s),o='';for(var i=0;i<a.length;i+=8192)o+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(o)}
 function store(v){[localStorage,sessionStorage].forEach(function(s){s.removeItem(KEY)});if(v)($('rem').checked?localStorage:sessionStorage).setItem(KEY,v)}
 
-function login(t,save){tok=t;$('go').disabled=true;$('lerr').textContent='';
- return api(FILE+'?ref=main').then(function(f){html=dec(f.content);sha=f.sha;D=Site.read(html);if(!D)throw Error('ملف الموقع مش متوافق مع اللوحة.');photo=Site.photo(html);if(save)store(t);$('tok').value='';build();$('login').hidden=true;$('app').hidden=$('bar').hidden=false;say('كله منشور')})
+function login(v,save){tok=v;$('go').disabled=true;$('lerr').textContent='';
+ return api(FILE+'?ref=main').then(function(f){html=dec(f.content);sha=f.sha;D=Site.read(html);if(!D)throw Error(t('ملف الموقع مش متوافق مع اللوحة.'));photo=Site.photo(html);if(save)store(v);$('tok').value='';build();$('login').hidden=true;$('app').hidden=$('bar').hidden=false;say(t('كله منشور'))})
  .catch(function(x){tok='';if(x.status===401)store('');$('lerr').textContent=x.message}).then(function(){$('go').disabled=false})}
-$('go').onclick=function(){var t=$('tok').value.trim();if(t)login(t,true);else $('lerr').textContent='حط المفتاح الأول.'};
+$('go').onclick=function(){var v=$('tok').value.trim();if(v)login(v,true);else $('lerr').textContent=t('حط المفتاح الأول.')};
 $('tok').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
-$('out').onclick=function(){if(dirty&&!confirm('فيه تعديلات ما اتنشرتش. تخرج برضه؟'))return;dirty=false;store('');location.reload()};
+$('out').onclick=function(){if(dirty&&!confirm(t('فيه تعديلات ما اتنشرتش. تخرج برضه؟')))return;dirty=false;store('');location.reload()};
 
-function make(){if(!D.name.trim()||!D.role.trim())throw Error('الاسم والمسمى الوظيفي لازم يتكتبوا.');
- [[D.contact.linkedin,'LinkedIn'],[D.contact.github,'GitHub']].concat(D.projects.filter(function(p){return p.link}).map(function(p){return [p.link,p.title]})).forEach(function(l){if(!/^https?:\/\/\S+$/i.test((l[0]||'').trim()))throw Error('اللينك بتاع «'+l[1]+'» لازم يبدأ بـ https://')});
+function make(){if(!D.name.trim()||!D.role.trim())throw Error(t('الاسم والمسمى الوظيفي لازم يتكتبوا.'));
+ [[D.contact.linkedin,'LinkedIn'],[D.contact.github,'GitHub']].concat(D.projects.filter(function(p){return p.link}).map(function(p){return [p.link,p.title]})).forEach(function(l){if(!/^https?:\/\/\S+$/i.test((l[0]||'').trim()))throw Error(t('اللينك بتاع «')+l[1]+t('» لازم يبدأ بـ https://'))});
  return Site.render(html,D,photo)}
 $('prev').onclick=function(){try{$('pv').querySelector('iframe').srcdoc=make();$('pv').hidden=false;$('pc').focus()}catch(x){say(x.message,1)}};
 $('pc').onclick=function(){$('pv').hidden=true;$('prev').focus()};
 $('pub').onclick=function(){var h;try{h=make()}catch(x){return say(x.message,1)}
- busy=true;dirty=false;$('pub').disabled=true;say('بينشر...');
+ busy=true;dirty=false;$('pub').disabled=true;say(t('بينشر...'));
  api(FILE,{method:'PUT',body:JSON.stringify({message:'Update site content from admin page',content:enc(h),sha:sha,branch:'main'})})
- .then(function(r){html=h;sha=r.content.sha;busy=false;if(dirty)touch();else say('اتنشر ✓ هيظهر على الموقع خلال دقيقة أو اتنين')},function(x){busy=false;dirty=true;$('pub').disabled=false;say(x.message,1)})};
+ .then(function(r){html=h;sha=r.content.sha;busy=false;if(dirty)touch();else say(t('اتنشر ✓ هيظهر على الموقع خلال دقيقة أو اتنين'))},function(x){busy=false;dirty=true;$('pub').disabled=false;say(x.message,1)})};
 addEventListener('beforeunload',function(e){if(dirty||busy)e.preventDefault()});
 
 var im=null;function draw(){var S=420,c=el('canvas',{width:S,height:S}),z=+$('cz').value,s=Math.min(im.width,im.height)/z,g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,S,S);g.imageSmoothingQuality='high';g.drawImage(im,(im.width-s)*$('cx').value,(im.height-s)*$('cy').value,s,s,0,0,S,S);photo=c.toDataURL('image/jpeg',.88);$('ph').src=photo;touch()}
-$('pf').onchange=function(){var f=this.files[0];if(!f)return;createImageBitmap(f).then(function(b){im=b;$('cz').value=1;$('cx').value=.5;$('cy').value=b.height>b.width?.2:.5;$('crop').hidden=false;draw()},function(){say('الصورة دي مش مدعومة. جرّب JPG أو PNG.',1)})};
+$('pf').onchange=function(){var f=this.files[0];if(!f)return;createImageBitmap(f).then(function(b){im=b;$('cz').value=1;$('cx').value=.5;$('cy').value=b.height>b.width?.2:.5;$('crop').hidden=false;draw()},function(){say(t('الصورة دي مش مدعومة. جرّب JPG أو PNG.'),1)})};
 ['cz','cx','cy'].forEach(function(i){$(i).oninput=draw});
 
-$('hl').onclick=function(){var H=$('hist');H.textContent='بيحمّل...';api('/commits?path=index.html&per_page=15').then(function(l){H.textContent='';l.forEach(function(c){var b=el('button',{textContent:'افتح'});b.onclick=function(){if(dirty&&!confirm('تعديلاتك اللي ما اتنشرتش هتروح. تكمّل؟'))return;b.disabled=true;api(FILE+'?ref='+c.sha).then(function(f){var o=dec(f.content),d=Site.read(o);if(!d)throw Error('النسخة دي أقدم من اللوحة ومش هينفع تتفتح هنا.');D=d;photo=Site.photo(o);build();touch();say('فتحت النسخة القديمة. راجعها وبعدين انشر.')}).catch(function(x){say(x.message,1)}).then(function(){b.disabled=false})};
- H.append(el('div',{className:'r'},b,el('span',{textContent:new Date(c.commit.committer.date).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}),el('span',{className:'m',dir:'auto',textContent:c.commit.message.split('\n')[0]})))})}).catch(function(x){H.textContent='';say(x.message,1)})};
+$('hl').onclick=function(){var H=$('hist');H.textContent=t('بيحمّل...');api('/commits?path=index.html&per_page=15').then(function(l){H.textContent='';l.forEach(function(c){var b=el('button',{textContent:t('افتح')});b.onclick=function(){if(dirty&&!confirm(t('تعديلاتك اللي ما اتنشرتش هتروح. تكمّل؟')))return;b.disabled=true;api(FILE+'?ref='+c.sha).then(function(f){var o=dec(f.content),d=Site.read(o);if(!d)throw Error(t('النسخة دي أقدم من اللوحة ومش هينفع تتفتح هنا.'));D=d;photo=Site.photo(o);build();touch();say(t('فتحت النسخة القديمة. راجعها وبعدين انشر.'))}).catch(function(x){say(x.message,1)}).then(function(){b.disabled=false})};
+ H.append(el('div',{className:'r'},b,el('span',{textContent:new Date(c.commit.committer.date).toLocaleString(lang==='en'?'en-GB':'ar-EG',{dateStyle:'medium',timeStyle:'short'})}),el('span',{className:'m',dir:'auto',textContent:c.commit.message.split('\n')[0]})))})}).catch(function(x){H.textContent='';say(x.message,1)})};
 
-var t=sessionStorage.getItem(KEY)||localStorage.getItem(KEY);if(t){$('rem').checked=!!localStorage.getItem(KEY);login(t,false)}
+var nodes=[],W=document.createTreeWalker(document.documentElement,4),nd;while(nd=W.nextNode())if(/[\u0600-\u06ff]/.test(nd.data)&&!/^(SCRIPT|STYLE)$/.test(nd.parentNode.tagName))nodes.push([nd,nd.data]);
+function setLang(){var H=document.documentElement;H.lang=lang;H.dir=lang==='en'?'ltr':'rtl';nodes.forEach(function(n){var k=n[1].trim();n[0].data=n[1].replace(k,t(k))});$('lang').textContent=lang==='en'?'العربية':'English';$('lang').lang=lang==='en'?'ar':'en';$('ph').alt=t('الصورة الحالية');$('pv').querySelector('iframe').title=t('معاينة الموقع')}
+$('lang').onclick=function(){lang=lang==='en'?'ar':'en';localStorage.setItem(LK,lang);setLang();$('lerr').textContent='';$('hist').textContent='';if(D){build();say(dirty?t('فيه تعديلات لسه ما اتنشرتش'):t('كله منشور'))}};
+setLang();
+
+var saved=sessionStorage.getItem(KEY)||localStorage.getItem(KEY);if(saved){$('rem').checked=!!localStorage.getItem(KEY);login(saved,false)}
 })();
 </script>
 </body>
