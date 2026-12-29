@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>لوحة التحكم</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--text:#0f172a;--mute:#5b6577;--line:#dbe2ec;--a:#167a5f;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#131a2e;--text:#e8edf7;--mute:#9aa6bd;--line:#2b3654;--a:#2fb08c;--bad:#ff8a7a;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif}
+.w{max-width:820px;margin:auto;padding:20px 16px 120px}
+h1{font-size:24px;margin:0 0 4px}p{margin:0 0 12px}.m{color:var(--mute);font-size:14px}
+.box,details.s{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0}
+.box{padding:18px}details.s>summary{padding:14px 18px;font-weight:700;font-size:17px;cursor:pointer}details.s>div{padding:0 18px 18px}
+.it{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+.it>summary{padding:10px 14px;cursor:pointer;font-weight:600;overflow-wrap:anywhere}.it>div{padding:0 14px 14px}
+label{display:block;margin:12px 0 0;font-size:14px;color:var(--mute)}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px}
+input[type=checkbox]{width:20px;height:20px;margin:0;vertical-align:middle}input[type=range],input[type=file]{padding:6px 0;border:0;background:none}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 16px}
+button.p{background:var(--a);border-color:var(--a);color:#fff}button.d{color:var(--bad)}button:disabled{opacity:.5;cursor:default}
+@media (prefers-color-scheme:dark){button.p{color:#06251c}}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.bar{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px}
+.bar>div{max-width:820px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#st{flex:1 1 200px;font-size:14px}
+#st.bad,.bad{color:var(--bad)}
+#ph{width:140px;height:140px;border-radius:50%;border:4px solid var(--a);object-fit:cover;display:block}
+#pv{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:9}#pv iframe{flex:1;border:0;width:100%;background:#fff}#pv .r{padding:0 16px 12px}
+ol{padding-inline-start:22px}a{color:var(--a)}code{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>لوحة تحكم الموقع</h1>
+<p class="m">عدّل، شوف المعاينة، وبعدين انشر. التعديل بيظهر على الموقع خلال دقيقة أو اتنين.</p>
+
+<div class="box" id="login">
+<p><b>أول مرة بس: اعمل مفتاح دخول من GitHub</b></p>
+<ol>
+<li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء المفتاح</a> واكتب أي اسم، واختار مدة الصلاحية.</li>
+<li>في <code>Repository access</code> اختار <code>Only select repositories</code> وبعدها <code>moaaz9894.github.io</code> بس.</li>
+<li>في <code>Permissions</code> ضيف <code>Contents</code> وخليها <code>Read and write</code>.</li>
+<li>اضغط <code>Generate token</code> وانسخه هنا.</li>
+</ol>
+<label>المفتاح<input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..."></label>
+<label><input type="checkbox" id="rem"> افتكرني على الجهاز ده (جهازك الشخصي بس)</label>
+<div class="r"><button class="p" id="go">دخول</button></div>
+<p class="bad" id="lerr" role="alert"></p>
+<p class="m">المفتاح بيتحفظ في متصفحك فقط وبيتبعت لـ GitHub بس. ماتبعتوش لحد.</p>
+</div>
+
+<div id="app" hidden>
+<details class="s"><summary>الصورة الشخصية</summary><div>
+<img id="ph" alt="الصورة الحالية">
+<label>اختار صورة جديدة<input type="file" id="pf" accept="image/*"></label>
+<div id="crop" hidden><label>تكبير<input type="range" id="cz" min="1" max="4" step=".01" value="1"></label><label>يمين / شمال<input type="range" id="cx" dir="ltr" min="0" max="1" step=".005" value=".5"></label><label>فوق / تحت<input type="range" id="cy" dir="ltr" min="0" max="1" step=".005" value=".5"></label></div>
+</div></details>
+<div id="form"></div>
+<details class="s"><summary>الرجوع لنسخة قديمة</summary><div>
+<p class="m">بتفتح النسخة هنا للمراجعة. مفيش حاجة هتتغيّر على الموقع غير لما تدوس «انشر».</p>
+<div class="r"><button id="hl">اعرض النسخ</button></div><div id="hist"></div>
+</div></details>
+<div class="r"><button id="out" class="d">خروج ومسح المفتاح</button></div>
+</div>
+</div>
+<div class="bar" id="bar" hidden><div><span id="st" role="status"></span><button id="prev">معاينة</button><button class="p" id="pub" disabled>انشر</button></div></div>
+<div id="pv" hidden><div class="r"><button id="pc">رجوع للتعديل</button><span class="m">معاينة، لسه ما اتنشرتش</span></div><iframe title="معاينة الموقع" sandbox="allow-scripts"></iframe></div>
+
+<script id="render">
+/* Turns the content data into index.html. Regions between <!--c:x--> and <!--/c:x--> are generated. */
+var Site=(function(){
+function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function q(s){return e(s).replace(/"/g,'&quot;')}
+function b(s){return e(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function u(s){s=String(s||'').trim();return /^https?:\/\//i.test(s)?q(s):'#'}
+function h(s){return '@'+e(String(s||'').replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop())}
+function dg(s){return String(s||'').replace(/\D/g,'')}
+function j(a,f,s){return (a||[]).map(f).join(s||'')}
+function sp(a){return j(a,function(t){return '<span>'+e(t)+'</span>'})}
+var X='" target="_blank" rel="noopener"',R={
+title:function(d){return '<title>'+e(d.name)+' — '+e(d.role)+'</title>'},
+logo:function(d){return '<i>'+e(d.name.trim().split(/\s+/).slice(0,2).map(function(w){return w[0]||''}).join('').toUpperCase())+'</i>'+e(d.name)},
+loc:function(d){return '<b>'+e(d.location)+'</b>'},
+hero:function(d){return '<h1>Hi, I\'m <span class="g">'+e(d.name)+'</span></h1>\n<p class="role">I\'m '+(/^[aeiou]/i.test(d.role)?'an':'a')+' <code>'+e(d.role)+'.</code></p>\n<p class="lead">'+b(d.intro)+'</p>'+(d.open.show?'\n<p class="open"><span class="dot"></span><span>'+e(d.open.label)+' <b>'+e(d.open.roles)+'</b></span></p>':'')},
+social:function(d){var c=d.contact;return '<a class="btn" href="'+u(c.linkedin)+X+' id="li"><svg viewBox="0 0 24 24"><use href="#i-li"/></svg>LinkedIn</a><a class="btn" href="'+u(c.github)+X+' id="gh"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg>GitHub</a>'},
+stats:function(d){return j(d.stats,function(s){return '<div class="card"><b>'+e(s.value)+(s.suffix?'<i>'+e(s.suffix)+'</i>':'')+'</b><span>'+e(s.label)+'</span></div>'})},
+now:function(d){return '<h3>'+e(d.now.title)+'</h3><p>'+e(d.now.text)+'</p>'},
+journey:function(d){return j(d.journey,function(x){return '<div class="card jc" data-k="'+q(x.type)+'"><div class="row"><h3>'+e(x.title)+(x.current?' <b class="now">NOW</b>':'')+'</h3><small>'+e(x.date)+'</small></div><p class="rl">'+e(x.org)+'</p>'+((x.points||[]).length?'<ul hidden>'+j(x.points,function(p){return '<li>'+e(p)+'</li>'})+'</ul><button class="tgl">+ show details</button>':'')+'</div>'},'\n')},
+teachsub:function(d){return '<p class="sub">'+e(d.subs.teaching)+'</p>'},
+teaching:function(d){return j(d.teaching,function(x){return '<div class="card"><h3>'+e(x.title)+'</h3><p>'+e(x.text)+'</p></div>'},'\n')},
+skills:function(d){return j(d.skills,function(x){return '<div class="card sk"><h3>'+e(x.title)+'</h3><div class="chips">'+sp(x.tags)+'</div></div>'},'\n')},
+projsub:function(d){return '<p class="sub">'+e(d.subs.projects)+'</p>'},
+projects:function(d){return j(d.projects,function(x){return '<div class="card"><h3>'+(x.link?'<a href="'+u(x.link)+X+'>'+e(x.title)+' ↗</a>':e(x.title))+'</h3><p>'+e(x.text)+'</p>'+((x.tags||[]).length?'<div class="tags">'+sp(x.tags)+'</div>':'')+'</div>'},'\n')},
+education:function(d){return j(d.education,function(x){var g=parseFloat(x.gpa);return '<div class="card"><small>'+e(x.degree)+'</small><h3>'+e(x.school)+'</h3>'+(g>0?'<div class="er"><div class="ring" style="background:conic-gradient(var(--a) '+(Math.min(g/4,1)*100).toFixed(1)+'%,var(--line) 0)"><b>'+e(x.gpa)+'</b></div><div><b>GPA '+e(x.gpa)+' / 4</b><p>'+e(x.text)+'</p></div></div>':'<p>'+e(x.text)+'</p>')+'</div>'},'\n')+((d.certs||[]).length?'\n<div class="card"><small>Certifications</small>'+j(d.certs,function(c){return '<div class="cert">'+e(c.name)+'<small>'+e(c.issuer)+'</small></div>'})+'</div>':'')},
+contsub:function(d){return '<p class="sub">'+e(d.subs.contact)+'</p>'},
+contact:function(d){var c=d.contact,n=dg(c.phone);function ic(i){return '<svg viewBox="0 0 24 24"><use href="#i-'+i+'"/></svg>'}
+return '<a class="card ci" href="'+u(c.linkedin)+X+' id="li2"><i style="background:#1d63c9">'+ic('li')+'</i><div><b>LinkedIn</b><small>'+h(c.linkedin)+'</small></div></a>\n<a class="card ci" href="'+u(c.github)+X+' id="gh2"><i style="background:#111827">'+ic('gh')+'</i><div><b>GitHub</b><small>'+h(c.github)+'</small></div></a>\n'+(n?'<a class="card ci" href="https://wa.me/'+n+X+'><i style="background:#22c55e">WA</i><div><b>WhatsApp</b><small>'+e(c.phone)+'</small></div></a>\n<a class="card ci" href="tel:+'+n+'"><i style="background:#6366f1">☎</i><div><b>Call</b><small>'+e(c.phone)+'</small></div></a>\n':'')+'<div class="card ci"><i style="background:#e03e2f">@</i><div><b>Email</b><small>'+e(c.email)+'</small></div><button class="tgl" id="cp" style="padding:0">Copy</button></div>'},
+term:function(d){return 'moaaz@'+e((d.orgShort||d.location).toLowerCase().replace(/\s+/g,'-'))},
+foot:function(d){return e(d.name)},
+data:function(d){return '<script type="application/json" id="data">'+JSON.stringify(d,null,1).replace(/</g,'\\u003c')+'<\/script>'}
+};
+return {
+render:function(html,d,photo){
+ Object.keys(R).forEach(function(k){var a='<!--c:'+k+'-->',z='<!--/c:'+k+'-->',i=html.indexOf(a),n=html.indexOf(z);if(i<0||n<i)throw Error('missing region '+k);html=html.slice(0,i+a.length)+R[k](d)+html.slice(n)});
+ if(photo){if(!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(photo))throw Error('bad photo');html=html.replace(/(id="av"><img src=")[^"]*/,function(m,p){return p+photo})}
+ return html},
+read:function(html){var m=/<script type="application\/json" id="data">([\s\S]*?)<\/script>/.exec(html);return m?JSON.parse(m[1]):null},
+photo:function(html){var m=/id="av"><img src="([^"]*)/.exec(html);return m?m[1]:''}
+}})();
+</script>
+<script>
+(function(){
+var REPO='/repos/moaaz9894/moaaz9894.github.io',FILE='/contents/index.html',KEY='site-admin-token';
+var $=function(i){return document.getElementById(i)},tok='',html='',sha='',D=null,photo='',dirty=false,busy=false;
+
+/* [key, label, type, extra] */
+var T={journey:[['title','العنوان'],['org','المكان'],['date','التاريخ'],['type','النوع','select',[['eng','هندسة / شغل'],['teach','تدريس'],['edu','تعليم']]],['current','شغّال فيها دلوقتي (علامة NOW)','check'],['points','التفاصيل (كل نقطة في سطر)','lines']],
+S:[['name','الاسم'],['role','المسمى الوظيفي'],['org','جهة العمل (بتظهر في كارت Save contact)'],['orgShort','اختصار جهة العمل (بيظهر في الـ Terminal)'],['location','المكان (Based in)'],['intro','النبذة (حط الكلام بين **نجمتين** عشان يبقى عريض)','area']]};
+var FORM=[
+['الاسم والوظيفة والنبذة',null,'obj',T.S],
+['متاح للعمل (Open to roles)','open','obj',[['show','اظهرها على الموقع','check'],['label','الجملة'],['roles','الوظايف']]],
+['بعمل إيه دلوقتي (Right now)','now','obj',[['title','العنوان'],['text','الوصف','area']]],
+['الوظايف والمسيرة (Journey)','journey','list',T.journey],
+['المشاريع (Projects)','projects','list',[['title','اسم المشروع'],['text','الوصف','area'],['tags','التقنيات (كل واحدة في سطر)','lines'],['link','لينك المشروع (اختياري)','url']]],
+['المهارات (Skills)','skills','list',[['title','المجموعة'],['tags','المهارات (كل واحدة في سطر)','lines']]],
+['المواد اللي بدرّسها (Teaching)','teaching','list',[['title','المادة'],['text','الوصف','area']]],
+['التعليم (Education)','education','list',[['degree','الدرجة'],['school','الجامعة'],['gpa','المعدل من 4 (اختياري)'],['text','ملاحظة']]],
+['الشهادات (Certifications)','certs','list',[['name','الشهادة'],['issuer','الجهة والتاريخ']]],
+['الأرقام (Stats)','stats','list',[['value','الرقم'],['suffix','بعد الرقم (اختياري)'],['label','الوصف']]],
+['بيانات التواصل','contact','obj',[['email','الإيميل'],['phone','الموبايل بكود الدولة'],['linkedin','LinkedIn','url'],['github','GitHub','url']]],
+['الجمل تحت العناوين','subs','obj',[['teaching','تحت Teaching'],['projects','تحت Projects'],['contact','تحت Contact']]],
+['كلام الـ Terminal','terminal','obj',[['whoami','whoami','lines'],['skills','skills','lines'],['projects','projects','lines'],['teaching','teaching','lines'],['contact','contact','lines']]]
+];
+
+function el(t,p){var x=document.createElement(t);for(var k in p||{})x[k]=p[k];for(var i=2;i<arguments.length;i++)if(arguments[i]!=null)x.append(arguments[i]);return x}
+function say(t,bad){$('st').textContent=t;$('st').className=bad?'bad':''}
+function touch(){dirty=true;$('pub').disabled=busy;say('فيه تعديلات لسه ما اتنشرتش')}
+function field(o,f,cb){var k=f[0],ty=f[2],v=o[k],i;
+ if(ty==='check'){i=el('input',{type:'checkbox',checked:!!v});i.onchange=function(){o[k]=i.checked;touch()};return el('label',{},i,' '+f[1])}
+ if(ty==='select'){i=el('select');f[3].forEach(function(p){i.append(el('option',{value:p[0],textContent:p[1]}))});i.value=v}
+ else if(ty==='lines'||ty==='area'){i=el('textarea',{rows:ty==='lines'?Math.max(3,(v||[]).length+1):4,value:ty==='lines'?(v||[]).join('\n'):v||''})}
+ else i=el('input',{type:ty==='url'?'url':'text',value:v==null?'':v});
+ if(ty!=='select')i.dir='auto';
+ i.oninput=function(){o[k]=ty==='lines'?i.value.split('\n').map(function(s){return s.trim()}).filter(Boolean):i.value;touch();if(cb)cb()};
+ return el('label',{},f[1],i)}
+function list(box,arr,fs,openAt){box.textContent='';
+ arr.forEach(function(o,n){var s=el('summary'),up=el('button',{textContent:'↑ لفوق',disabled:!n}),dn=el('button',{textContent:'↓ لتحت',disabled:n===arr.length-1}),rm=el('button',{textContent:'امسح',className:'d'});
+  function nm(){s.textContent=o[fs[0][0]]?o[fs[0][0]]+(fs[0][0]==='value'?' '+(o.label||''):''):'(جديد)'}nm();
+  function mv(t){arr.splice(t,0,arr.splice(n,1)[0]);touch();list(box,arr,fs,t)}
+  up.onclick=function(){mv(n-1)};dn.onclick=function(){mv(n+1)};rm.onclick=function(){if(confirm('تمسح «'+s.textContent+'»؟')){arr.splice(n,1);touch();list(box,arr,fs)}};
+  var d=el('div');fs.forEach(function(f){d.append(field(o,f,nm))});d.append(el('div',{className:'r'},up,dn,rm));
+  box.append(el('details',{className:'it',open:n===openAt},s,d))});
+ var add=el('button',{textContent:'+ ضيف جديد'});add.onclick=function(){var o={};fs.forEach(function(f){o[f[0]]=f[2]==='lines'?[]:f[2]==='check'?false:f[2]==='select'?f[3][0][0]:''});arr.unshift(o);touch();list(box,arr,fs,0)};box.prepend(add)}
+function build(){var F=$('form');F.textContent='';FORM.forEach(function(s,n){var d=el('div');if(s[2]==='list')list(d,D[s[1]]=D[s[1]]||[],s[3]);else{var o=s[1]?D[s[1]]=D[s[1]]||{}:D;s[3].forEach(function(f){d.append(field(o,f))})}F.append(el('details',{className:'s',open:!n},el('summary',{textContent:s[0]}),d))});$('ph').src=photo}
+
+function api(p,o){o=o||{};o.cache='no-store';o.headers={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+ return fetch('https://api.github.com'+REPO+p,o).then(function(r){if(r.ok)return r.json();var x=Error(({401:'المفتاح غلط أو انتهت صلاحيته. اعمل واحد جديد.',403:'المفتاح مالوش صلاحية Contents: Read and write على الريبو ده.',404:'المفتاح مش شايف الريبو. اتأكد إنك اخترت moaaz9894.github.io.',409:'الموقع اتعدّل من مكان تاني. انسخ تعديلك واعمل تحديث للصفحة.'})[r.status]||'حصل خطأ من GitHub ('+r.status+')');x.status=r.status;throw x},function(){throw Error('مفيش اتصال بالإنترنت أو GitHub مش بيرد.')})}
+function dec(b){return new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),function(c){return c.charCodeAt(0)}))}
+function enc(s){var a=new TextEncoder().encode(s),o='';for(var i=0;i<a.length;i+=8192)o+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(o)}
+function store(v){[localStorage,sessionStorage].forEach(function(s){s.removeItem(KEY)});if(v)($('rem').checked?localStorage:sessionStorage).setItem(KEY,v)}
+
+function login(t,save){tok=t;$('go').disabled=true;$('lerr').textContent='';
+ return api(FILE+'?ref=main').then(function(f){html=dec(f.content);sha=f.sha;D=Site.read(html);if(!D)throw Error('ملف الموقع مش متوافق مع اللوحة.');photo=Site.photo(html);if(save)store(t);$('tok').value='';build();$('login').hidden=true;$('app').hidden=$('bar').hidden=false;say('كله منشور')})
+ .catch(function(x){tok='';if(x.status===401)store('');$('lerr').textContent=x.message}).then(function(){$('go').disabled=false})}
+$('go').onclick=function(){var t=$('tok').value.trim();if(t)login(t,true);else $('lerr').textContent='حط المفتاح الأول.'};
+$('tok').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+$('out').onclick=function(){if(dirty&&!confirm('فيه تعديلات ما اتنشرتش. تخرج برضه؟'))return;dirty=false;store('');location.reload()};
+
+function make(){if(!D.name.trim()||!D.role.trim())throw Error('الاسم والمسمى الوظيفي لازم يتكتبوا.');
+ [[D.contact.linkedin,'LinkedIn'],[D.contact.github,'GitHub']].concat(D.projects.filter(function(p){return p.link}).map(function(p){return [p.link,p.title]})).forEach(function(l){if(!/^https?:\/\/\S+$/i.test((l[0]||'').trim()))throw Error('اللينك بتاع «'+l[1]+'» لازم يبدأ بـ https://')});
+ return Site.render(html,D,photo)}
+$('prev').onclick=function(){try{$('pv').querySelector('iframe').srcdoc=make();$('pv').hidden=false;$('pc').focus()}catch(x){say(x.message,1)}};
+$('pc').onclick=function(){$('pv').hidden=true;$('prev').focus()};
+$('pub').onclick=function(){var h;try{h=make()}catch(x){return say(x.message,1)}
+ busy=true;dirty=false;$('pub').disabled=true;say('بينشر...');
+ api(FILE,{method:'PUT',body:JSON.stringify({message:'Update site content from admin page',content:enc(h),sha:sha,branch:'main'})})
+ .then(function(r){html=h;sha=r.content.sha;busy=false;if(dirty)touch();else say('اتنشر ✓ هيظهر على الموقع خلال دقيقة أو اتنين')},function(x){busy=false;dirty=true;$('pub').disabled=false;say(x.message,1)})};
+addEventListener('beforeunload',function(e){if(dirty||busy)e.preventDefault()});
+
+var im=null;function draw(){var S=420,c=el('canvas',{width:S,height:S}),z=+$('cz').value,s=Math.min(im.width,im.height)/z,g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,S,S);g.imageSmoothingQuality='high';g.drawImage(im,(im.width-s)*$('cx').value,(im.height-s)*$('cy').value,s,s,0,0,S,S);photo=c.toDataURL('image/jpeg',.88);$('ph').src=photo;touch()}
+$('pf').onchange=function(){var f=this.files[0];if(!f)return;createImageBitmap(f).then(function(b){im=b;$('cz').value=1;$('cx').value=.5;$('cy').value=b.height>b.width?.2:.5;$('crop').hidden=false;draw()},function(){say('الصورة دي مش مدعومة. جرّب JPG أو PNG.',1)})};
+['cz','cx','cy'].forEach(function(i){$(i).oninput=draw});
+
+$('hl').onclick=function(){var H=$('hist');H.textContent='بيحمّل...';api('/commits?path=index.html&per_page=15').then(function(l){H.textContent='';l.forEach(function(c){var b=el('button',{textContent:'افتح'});b.onclick=function(){if(dirty&&!confirm('تعديلاتك اللي ما اتنشرتش هتروح. تكمّل؟'))return;b.disabled=true;api(FILE+'?ref='+c.sha).then(function(f){var o=dec(f.content),d=Site.read(o);if(!d)throw Error('النسخة دي أقدم من اللوحة ومش هينفع تتفتح هنا.');D=d;photo=Site.photo(o);build();touch();say('فتحت النسخة القديمة. راجعها وبعدين انشر.')}).catch(function(x){say(x.message,1)}).then(function(){b.disabled=false})};
+ H.append(el('div',{className:'r'},b,el('span',{textContent:new Date(c.commit.committer.date).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}),el('span',{className:'m',dir:'auto',textContent:c.commit.message.split('\n')[0]})))})}).catch(function(x){H.textContent='';say(x.message,1)})};
+
+var t=sessionStorage.getItem(KEY)||localStorage.getItem(KEY);if(t){$('rem').checked=!!localStorage.getItem(KEY);login(t,false)}
+})();
+</script>
+</body>
+</html>
