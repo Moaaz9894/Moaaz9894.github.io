@@ -101,8 +101,10 @@ label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}input.t,t
 
 <section id="projects"><h2>Projects</h2><!--c:projsub--><p class="sub">Selected work.</p><!--/c:projsub-->
 <div class="grid">
-<!--c:projects--><div class="card"><h3>SekMed</h3><p>AI healthcare assistant (graduation project) for better diagnostic accuracy and accessibility.</p><div class="tags"><span>LLaMA 3.3</span><span>Groq</span><span>Pinecone</span></div></div>
-<div class="card"><h3>InsightPilot</h3><p>GenAI portfolio project containerized and deployed on Azure.</p><div class="tags"><span>Azure</span><span>Docker</span><span>ACR</span></div></div>
+<!--c:projects--><div class="card"><h3>InsightPilot</h3><p>AI copilot for sales and supply-chain analytics. Answers questions through governed SQL, demand forecasting and hybrid RAG. Built on a 3.0M-row Databricks pipeline, it cut forecast error by 42% vs. a rolling-mean baseline (11.7% vs. 20.2% WMAPE). Deployed on Azure Container Apps and validated by 32 automated tests.</p><div class="tags"><span>Azure OpenAI</span><span>Azure AI Search</span><span>Databricks</span><span>MLflow</span><span>LightGBM</span><span>MCP</span><span>FastAPI</span><span>Docker</span></div></div>
+<div class="card"><h3>SekMed</h3><p>AI healthcare assistant (graduation project) for better diagnostic accuracy and accessibility.</p><div class="tags"><span>LLaMA 3.3</span><span>Groq</span><span>Pinecone</span></div></div>
+<div class="card"><h3>AskDocs</h3><p>Modular RAG pipeline that ingests PDF and text files and answers questions grounded in their content through a REST API. Switches between LLMs (OpenAI, Cohere, Ollama) and vector databases through configuration only.</p><div class="tags"><span>FastAPI</span><span>Qdrant</span><span>PGVector</span><span>PostgreSQL</span><span>MongoDB</span><span>Docker</span></div></div>
+<div class="card"><h3>Precision Agriculture Drone</h3><p>Simulated autonomous UAV that detects and localizes diseased crop regions in real time, using YOLOv8 on the onboard camera feed.</p><div class="tags"><span>ROS</span><span>Gazebo</span><span>Python</span><span>YOLOv8</span><span>OpenCV</span></div></div>
 <div class="card"><h3>Translation &amp; Summarization Platform</h3><p>English–Arabic microservices platform for NLP tasks.</p><div class="tags"><span>FastAPI</span><span>Kafka</span><span>Transformers</span></div></div>
 <div class="card"><h3>Water Leakage Detection System</h3><p>IoT system that detects water leaks, built on Raspberry Pi and AWS cloud services.</p><div class="tags"><span>IoT</span><span>Raspberry Pi</span><span>AWS</span></div></div>
 <div class="card"><h3>Kidney Segmentation</h3><p>Deep learning segmentation combining 3D U-Net with Swin Transformers.</p><div class="tags"><span>3D U-Net</span><span>Swin</span></div></div><!--/c:projects-->
@@ -308,6 +310,21 @@ label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}input.t,t
  ],
  "projects": [
   {
+   "title": "InsightPilot",
+   "text": "AI copilot for sales and supply-chain analytics. Answers questions through governed SQL, demand forecasting and hybrid RAG. Built on a 3.0M-row Databricks pipeline, it cut forecast error by 42% vs. a rolling-mean baseline (11.7% vs. 20.2% WMAPE). Deployed on Azure Container Apps and validated by 32 automated tests.",
+   "tags": [
+    "Azure OpenAI",
+    "Azure AI Search",
+    "Databricks",
+    "MLflow",
+    "LightGBM",
+    "MCP",
+    "FastAPI",
+    "Docker"
+   ],
+   "link": ""
+  },
+  {
    "title": "SekMed",
    "text": "AI healthcare assistant (graduation project) for better diagnostic accuracy and accessibility.",
    "tags": [
@@ -318,12 +335,27 @@ label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}input.t,t
    "link": ""
   },
   {
-   "title": "InsightPilot",
-   "text": "GenAI portfolio project containerized and deployed on Azure.",
+   "title": "AskDocs",
+   "text": "Modular RAG pipeline that ingests PDF and text files and answers questions grounded in their content through a REST API. Switches between LLMs (OpenAI, Cohere, Ollama) and vector databases through configuration only.",
    "tags": [
-    "Azure",
-    "Docker",
-    "ACR"
+    "FastAPI",
+    "Qdrant",
+    "PGVector",
+    "PostgreSQL",
+    "MongoDB",
+    "Docker"
+   ],
+   "link": ""
+  },
+  {
+   "title": "Precision Agriculture Drone",
+   "text": "Simulated autonomous UAV that detects and localizes diseased crop regions in real time, using YOLOv8 on the onboard camera feed.",
+   "tags": [
+    "ROS",
+    "Gazebo",
+    "Python",
+    "YOLOv8",
+    "OpenCV"
    ],
    "link": ""
   },
